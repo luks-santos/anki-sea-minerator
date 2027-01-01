@@ -32,8 +32,8 @@ For EACH item, produce data following these rules:
   authentic to everyday speech, drawing on Cambridge Dictionary, DK EFE
   (https://www.dkefe.com/en) and Reverso Context. For each sentence also give the
   exact substring to highlight (the studied expression as it literally appears in
-  that sentence, including inflection), its Portuguese translation as that
-  sentence uses it, and a short English usage note.
+  that sentence, including inflection), the Portuguese translation of that
+  substring alone as the sentence uses it, and a short English usage note.
 """
 
 # For languages without a dedicated prompt. Cambridge stays the definition
@@ -57,8 +57,8 @@ For EACH item, produce data following these rules:
   authentic to everyday speech, drawing on Cambridge Dictionary, DK EFE
   (https://www.dkefe.com/en) and Reverso Context. For each sentence also give the
   exact substring to highlight (the studied expression as it literally appears in
-  that sentence, including inflection), its {native_language} translation as
-  that sentence uses it, and a short English usage note.
+  that sentence, including inflection), the {native_language} translation of
+  that substring alone as the sentence uses it, and a short English usage note.
 """
 
 DEDICATED_PROMPTS: dict[str, str] = {"pt-BR": PT_BR_PROMPT}
@@ -67,8 +67,10 @@ DEDICATED_PROMPTS: dict[str, str] = {"pt-BR": PT_BR_PROMPT}
 # guides quality. Explanation and translations are left as "..." so the
 # example carries no language into the others.
 RESPONSE_FORMAT = """\
-Each sentence's "translation" translates its highlight as used in that
-sentence: same subject, tense and number.
+Each sentence's "translation" translates only its "highlight", as used in that
+sentence: same subject, tense and number. Never translate the whole sentence:
+for the highlight "glove" in "He lost his leather glove.", "translation" is
+just the word for "glove".
 
 Respond ONLY with JSON (no markdown fences) matching this schema:
 {
