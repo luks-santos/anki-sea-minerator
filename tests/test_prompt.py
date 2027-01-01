@@ -71,6 +71,13 @@ def test_the_request_asks_for_each_sentence_s_own_translation():
         assert "same subject, tense and number" in request.text
 
 
+def test_the_request_rules_out_translating_the_whole_sentence():
+    # Gemini once put the full sentence's translation on every card's back.
+    for prompt in (default_prompt("pt-BR"), default_prompt("es"), "Just mine."):
+        request = build_request(["glove"], prompt, [])
+        assert "Never translate the whole sentence" in request.text
+
+
 def test_prompt_for_prefers_the_users_edit():
     # Sent literally: no placeholder substitution in an edit.
     cfg = Config(native_language="es", prompts={"es": "Mi prompt {native_language} {}"})
